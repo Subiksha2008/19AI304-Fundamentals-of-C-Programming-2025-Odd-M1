@@ -26,7 +26,27 @@ To build a C program that prints integer, float,character, and string literals o
 ### Step 4: 
    Stop
 # Program:
+  #include <stdio.h>
+
+int main(void) {
+    int age = 18;                 
+    float temperature = 36.5f;   
+    char grade = 'A';             
+    char message[] = "Hello!";    
+
+    printf("Integer literal: %d\n", age);
+    printf("Float literal: %.1f\n", temperature);
+    printf("Character literal: %c\n", grade);
+    printf("String literal: %s\n", message);
+
+    return 0;
+}
 # Output:
+Integer literal: 18
+Float literal: 36.5
+Character literal: A
+String literal: Hello!
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -57,7 +77,21 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 6:  
   Stop
 # Program:
+#include <stdio.h>
+
+#define PI 3.14159 
+
+int main(void) {
+    const int days_in_week = 7;  
+    printf("Macro constant PI = %g\n", PI);
+    printf("Constant variable days_in_week = %d\n", days_in_week);
+
+    return 0;
+}
 # Output:
+Macro constant PI = 3.14159
+Constant variable days_in_week = 7
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -81,7 +115,27 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 5:    
    Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int age = 18;
+    float height = 1.65f;
+    double pi = 3.1415926535;
+    char grade = 'A';
+
+    printf("Integer: %d\n", age);
+    printf("Float: %.2f\n", height);
+    printf("Double: %.10f\n", pi);
+    printf("Character: %c\n", grade);
+
+    return 0;
+}
 # Output:
+Integer: 18
+Float: 1.65
+Double: 3.1415926535
+Character: A
+
 # Result: 
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd
@@ -120,7 +174,67 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &a, &b) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("\nArithmetic operations:\n");
+    printf("%d + %d = %d\n", a, b, a + b);
+    printf("%d - %d = %d\n", a, b, a - b);
+    printf("%d * %d = %d\n", a, b, a * b);
+
+    if (b != 0) {
+        printf("%d / %d = %d\n", a, b, a / b);
+        printf("%d %% %d = %d\n", a, b, a % b);
+    } else {
+        printf("Division and remainder are undefined when the second integer is 0.\n");
+    }
+
+    printf("\nBitwise operations:\n");
+    printf("%d & %d = %d\n", a, b, a & b);
+    printf("%d | %d = %d\n", a, b, a | b);
+    printf("%d ^ %d = %d\n", a, b, a ^ b);
+
+    /* Use the second integer as the shift count when it is in a safe range. */
+    if (b >= 0 && b < (int)(sizeof(int) * 8)) {
+        printf("%d << %d = %d\n", a, b, a << b);
+        printf("%d >> %d = %d\n", a, b, a >> b);
+    } else {
+        printf("Shift operations skipped: the second integer must be from 0 to %zu.\n",
+               sizeof(int) * 8 - 1);
+    }
+
+    printf("~%d = %d\n", a, ~a);
+    printf("~%d = %d\n", b, ~b);
+
+    return 0;
+}
 # Output:
+Enter two integers: 2 4
+
+Arithmetic operations:
+2 + 4 = 6
+2 - 4 = -2
+2 * 4 = 8
+2 / 4 = 0
+2 % 4 = 2
+
+Bitwise operations:
+2 & 4 = 0
+2 | 4 = 6
+2 ^ 4 = 6
+2 << 4 = 32
+2 >> 4 = 0
+~2 = -3
+~4 = -5
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -165,7 +279,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    char ch;
+
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+
+    const char *result =
+        (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')
+            ? ((ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+                ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
+                   ? "vowel"
+                   : "consonant")
+            : (ch >= '0' && ch <= '9' ? "digit" : "special symbol");
+
+    printf("'%c' is a %s.\n", ch, result);
+
+    return 0;
+}
 # Output:
+Enter a character: a
+'a' is a vowel.
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
